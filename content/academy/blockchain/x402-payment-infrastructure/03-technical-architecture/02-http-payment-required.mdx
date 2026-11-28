@@ -67,13 +67,13 @@ The `scheme` field specifies how payments are settled. x402 supports multiple sc
 - Implementations: EVM (EIP-3009), Solana, Sui
 - Example: `"scheme": "exact", "maxAmountRequired": "100000"`
 
-**`up-to` Scheme (Proposed)**:
-- Variable payment based on resource consumption
+**`upto` Scheme**:
+- Variable payment based on resource consumption: the client signs a maximum, and the server settles the amount actually used
 - Use cases: LLM token-based pricing, pay-per-token generation, usage-metered services
-- Status: Not yet implemented - under development
+- Status: specified for EVM and Solana in the x402 repository. On EVM it uses Permit2 (`permitWitnessTransferFrom`), not EIP-3009, because EIP-3009 needs the exact amount at signing time
 - Example use: Pay up to $1.00, actual charge depends on tokens consumed
 
-The protocol is designed to be extensible, allowing new schemes to be added as payment models evolve. Current implementations focus on the `exact` scheme across multiple blockchains.
+The protocol is designed to be extensible, allowing new schemes to be added as payment models evolve. The examples in this course use the `exact` scheme.
 
 **Reference**: See [x402 Schemes Specification](https://github.com/coinbase/x402/tree/main/specs/schemes) for technical details.
 
