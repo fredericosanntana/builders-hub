@@ -64,7 +64,7 @@ app.use(paymentMiddleware(
   {
     "/api/service": {
       price: "$0.01",
-      network: "avalanche-c-chain",
+      network: "avalanche",
       config: {
         description: "Access to your API service"
       }
@@ -150,7 +150,7 @@ import { X402Client } from 'x402-client';
 const client = new X402Client({
   privateKey: process.env.CLIENT_PRIVATE_KEY,
   facilitatorUrl: 'https://api.payai.network',
-  network: 'avalanche'
+  network: 'avalanche-c-chain'
 });
 
 const response = await client.post('https://api.example.com/service', {
@@ -217,7 +217,7 @@ app.use(paymentMiddleware(
   {
     "/api/service": {
       price: "$0.01",
-      network: "avalanche-c-chain",
+      network: "avalanche",
       config: {
         description: "Access to your API service"
       }
