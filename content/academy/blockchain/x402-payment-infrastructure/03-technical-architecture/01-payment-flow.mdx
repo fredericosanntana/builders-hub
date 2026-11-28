@@ -192,11 +192,22 @@ The server validates the EIP-712 signature and authorization:
 POST https://facilitator.payai.network/verify
 {
   "x402Version": 1,
-  "scheme": "exact",
-  "network": "avalanche-fuji",
-  "payload": {
-    "signature": "0x1234...",
-    "authorization": {...}
+  "paymentPayload": {
+    "x402Version": 1,
+    "scheme": "exact",
+    "network": "avalanche-fuji",
+    "payload": {
+      "signature": "0x1234...",
+      "authorization": {...}
+    }
+  },
+  "paymentRequirements": {
+    "scheme": "exact",
+    "network": "avalanche-fuji",
+    "maxAmountRequired": "10000",
+    "payTo": "0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb",
+    "asset": "0x5425890298aed601595a70AB815c96711a31Bc65",
+    "resource": "/api/data"
   }
 }
 ```
@@ -232,19 +243,23 @@ The server submits the signed authorization to the blockchain:
 POST https://facilitator.payai.network/settle
 {
   "x402Version": 1,
-  "scheme": "exact",
-  "network": "avalanche-fuji",
-  "payload": {
-    "signature": "0x1234...",
-    "authorization": {
-      "from": "0x1234...",
-      "to": "0x742d35...",
-      "value": "10000",
-      "validAfter": "1740672089",
-      "validBefore": "1740672154",
-      "nonce": "0x3456..."
+  "paymentPayload": {
+    "x402Version": 1,
+    "scheme": "exact",
+    "network": "avalanche-fuji",
+    "payload": {
+      "signature": "0x1234...",
+      "authorization": {
+        "from": "0x1234...",
+        "to": "0x742d35...",
+        "value": "10000",
+        "validAfter": "1740672089",
+        "validBefore": "1740672154",
+        "nonce": "0x3456..."
+      }
     }
-  }
+  },
+  "paymentRequirements": { /* same object sent to /verify */ }
 }
 ```
 
@@ -275,14 +290,14 @@ Avalanche's sub-second finality confirms the transaction in \<1 second.
 
 **Step 11**: Facilitator returns payment execution response
 
-The facilitator returns settlement status to the server:
+The facilitator returns a `SettlementResponse` to the server. On failure, `success` is `false`, `transaction` is an empty string and `errorReason` says why (for example `insufficient_funds`):
 
 ```json
 {
   "success": true,
-  "error": null,
-  "txHash": "0x8f3d1a2b4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a...",
-  "networkId": "avalanche-fuji"
+  "transaction": "0x8f3d1a2b4c5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a...",
+  "network": "avalanche-fuji",
+  "payer": "0x1234567890abcdef..."
 }
 ```
 
