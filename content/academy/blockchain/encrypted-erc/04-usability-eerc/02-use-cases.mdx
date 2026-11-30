@@ -39,7 +39,7 @@ The **eERC** standard can be deployed across Avalanche C-Chain **Mainnet**, **Fu
    - Encrypted balances in the `EncryptedUserBalances` contract are updated.
 
 4. **Auditor Access (Optional)**  
-   - Authorized auditors can decrypt specific transactions if enabled in the **Registrar Contract**.
+   - The authorized auditor can decrypt the amount from the auditor ciphertext (PCT) included in each transaction. The auditor is set on the `EncryptedERC` contract.
 
 5. **Finalization**
    - Transaction is recorded on Avalanche with encrypted values only.

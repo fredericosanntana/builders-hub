@@ -19,12 +19,12 @@ This section walks through the full lifecycle of an eERC, from deployment to int
 
 ### Step 2: Deploy the Core Contracts
 - **encryptedERC**: Stores encrypted balances.
-- **Registrar Contract**: Manages auditor keys and permissions.
+- **Registrar Contract**: Registers users and stores their public keys.
 - **Proof Verifier**: Validates zk-SNARK proofs for transfers.
 
 ### Step 3: Configure Auditor Access (Optional)
-- Register auditors in the **Registrar Contract**.
-- Provide them with decryption permissions for compliance scenarios.
+- Register the auditor's address in the **Registrar Contract**, like any other user.
+- As the token owner, call `setAuditorPublicKey` on the `EncryptedERC` contract to make that user the auditor.
 
 <Quiz quizId="2023"/>
 

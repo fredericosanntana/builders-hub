@@ -53,16 +53,16 @@ In this section, we will break down the key technologies and architecture that m
 ## On-Chain Components
 
 1. **Registrar Contract**  
-   - Manages the list of authorized auditors.
-   - Handles public keys for encryption and decryption permissions.
+   - Registers users after verifying a registration proof.
+   - Stores each registered user's public key, which is used to encrypt their balance.
 
 2. **EncryptedUserBalances Contract**  
    - Stores all encrypted balances for token holders.
    - Updates balances through zk-SNARK validated operations.
 
 3. **AuditorManager Contract**  
-   - Controls access and permissions for auditors.
-   - Integrates with the Auditability Module.
+   - Stores the auditor's address and public key; it is inherited by the main `EncryptedERC` contract.
+   - The token owner sets or rotates the auditor with `setAuditorPublicKey`; the auditor must be a registered user.
 
 4. **Proof Verification Circuits**
    - Specialized zk circuits that verify transactions meet the protocol's rules.
