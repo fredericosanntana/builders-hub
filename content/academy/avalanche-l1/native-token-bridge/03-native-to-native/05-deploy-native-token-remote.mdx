@@ -27,7 +27,7 @@ The NativeTokenRemote contract:
 When deploying NativeTokenRemote, you set an **initial reserve imbalance**. This represents native tokens that already exist on your L1 (e.g., from genesis allocations) that aren't yet backed by locked AVAX.
 
 <Callout type="info">
-If your L1 was just created with no pre-existing native tokens, you can set this to `0`.
+The value must be greater than `0`: the `NativeTokenRemote` constructor reverts with `NativeTokenRemote: zero initial reserve imbalance` otherwise. Set it to the native supply allocated in your L1's genesis (the tokens you use for gas before anything is bridged). That amount must be collateralized on the home chain before bridging is enabled.
 </Callout>
 
 <Steps>
@@ -46,7 +46,7 @@ Use the Deploy Native Token Remote tool below:
 1. Enter or confirm the **Teleporter Registry address** on your L1 (should auto-populate if ICM is properly configured)
 2. Select **Fuji C-Chain** as the source chain
 3. Enter the **NativeTokenHome address** from the previous step
-4. Set the **initial reserve imbalance** (use `0` if no pre-existing supply)
+4. Set the **initial reserve imbalance** to your genesis native supply (must be greater than `0`)
 
 <Callout type="warning">
 Make sure you have:

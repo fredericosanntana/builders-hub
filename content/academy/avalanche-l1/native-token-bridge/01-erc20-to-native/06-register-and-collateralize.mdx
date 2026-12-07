@@ -58,7 +58,7 @@ When NativeTokenRemote mints native tokens, it's creating real gas tokens. The p
 3. **Minting Enabled** = Only after full collateralization
 
 <Callout type="info">
-If you set `initialReserveImbalance` to `0` during deployment, you may not need to add collateral. The tool will show the required amount.
+`initialReserveImbalance` is always greater than `0`, so some collateral is always required before minting is enabled. The tool will show the required amount.
 </Callout>
 
 <Steps>
