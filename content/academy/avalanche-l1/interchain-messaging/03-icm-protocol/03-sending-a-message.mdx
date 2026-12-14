@@ -37,7 +37,7 @@ interface ITeleporterMessenger {
      * @dev Emitted when sending a interchain message cross chain.
      */
  	event SendCrossChainMessage(
-        uint256 indexed messageID,
+        bytes32 indexed messageID,
         bytes32 indexed destinationBlockchainID,
         TeleporterMessage message,
         TeleporterFeeInfo feeInfo
@@ -48,7 +48,7 @@ interface ITeleporterMessenger {
      */
 	function sendCrossChainMessage(TeleporterMessageInput calldata messageInput)
         external
-        returns (uint256);
+        returns (bytes32);
 
 }
 ```
